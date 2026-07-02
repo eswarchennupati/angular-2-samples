@@ -1,5 +1,7 @@
 import {Component} from '@angular/core';
 import {Http, Response, Headers} from '@angular/http';
+
+declare var pendo: any;
 import {Observable} from 'rxjs/Observable';
 import {Subject } from 'rxjs/Subject';
 import 'rxjs/add/operator/switchMap';
@@ -41,7 +43,15 @@ export class HttpSample {
 
         this.country.switchMap((country) => this.http.get('./country-info/' + country + '.json'))
                     .map((res: Response) => res.json())
-                    .subscribe(res => this.capitol = res.capitol);
+                    .subscribe(res => {
+                        this.capitol = res.capitol;
+                        if (typeof pendo !== 'undefined') {
+                            pendo.track("country_capitol_looked_up", {
+                                country: this.activeCountry,
+                                capitol: res.capitol
+                            });
+                        }
+                    });
     }
 
     isActive(country){
@@ -93,7 +103,16 @@ export class HttpSample {
 
         this.http.post('http://www.syntaxsuccess.com/poc-post/', {firstName:'Joe',lastName:'Smith'}, {headers:headers})
             .map((res: Response) => res.json())
-            .subscribe((res:Person) => this.postResponse = res);
+            .subscribe((res:Person) => {
+                this.postResponse = res;
+                if (typeof pendo !== 'undefined') {
+                    pendo.track("http_post_completed", {
+                        firstName: "Joe",
+                        lastName: "Smith",
+                        responseReceived: true
+                    });
+                }
+            });
     }
 }
 

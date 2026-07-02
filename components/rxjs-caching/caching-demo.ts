@@ -1,6 +1,8 @@
 import {Component} from '@angular/core';
 import {FriendsService} from './friends-service';
 
+declare var pendo: any;
+
 @Component({
   providers:[FriendsService],
   templateUrl:'./caching-demo.html'
@@ -22,5 +24,10 @@ export class CachingDemo{
   
   clearCache(){
     this._friendsService.clearCache();
+    if (typeof pendo !== 'undefined') {
+        pendo.track("cache_cleared", {
+            cacheTarget: "friends"
+        });
+    }
   } 
 }

@@ -1,6 +1,8 @@
 import {Component} from '@angular/core';
 import {Insertion} from '../../algorithms/insertion-sort';
 
+declare var pendo: any;
+
 @Component({
     selector: 'insertion-sort',
     inputs: ['list: list'],
@@ -32,6 +34,12 @@ export class InsertionSort {
     }
 
     sortList(){
+        if (typeof pendo !== 'undefined') {
+            pendo.track("insertion_sort_executed", {
+                itemCount: this.list.items.length,
+                inputValues: this.list.items.map(i => i.val).join(",")
+            });
+        }
         Insertion.sort(this.list)
     }
 }
