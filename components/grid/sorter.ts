@@ -1,3 +1,5 @@
+declare var pendo: any;
+
 export class Sorter{
 
     direction:number;
@@ -29,6 +31,14 @@ export class Sorter{
                 return -this.direction;
             }
         });
+
+        if (typeof pendo !== 'undefined') {
+            pendo.track("grid_data_sorted", {
+                sortColumn: key,
+                sortDirection: this.direction === 1 ? "ascending" : "descending",
+                rowCount: data.length
+            });
+        }
     }
 
 }

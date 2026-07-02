@@ -1,6 +1,8 @@
 import {Component} from '@angular/core';
 import {Observable} from 'rxjs/Observable';
 
+declare var pendo: any;
+
 import 'rxjs/add/observable/timer';
 import 'rxjs/add/observable/forkJoin';
 import 'rxjs/add/observable/of';
@@ -26,6 +28,12 @@ export class RxJsStreams{
       return Observable.of(operand1 + 10);
     })
     .subscribe(res => this.flatMappedStreams = {msg: '10 + 10 = ' + res});
+    if (typeof pendo !== 'undefined') {
+      pendo.track("rxjs_stream_operation_executed", {
+        operationType: "flatMap",
+        resultCount: 1
+      });
+    }
   }
 
   concatStreams(){
@@ -38,6 +46,12 @@ export class RxJsStreams{
     }).take(4);
 
     first.concat(second).subscribe(res => this.concatStream.push(res));
+    if (typeof pendo !== 'undefined') {
+      pendo.track("rxjs_stream_operation_executed", {
+        operationType: "concat",
+        resultCount: 8
+      });
+    }
   }
 
   mergeStreams(){
@@ -50,6 +64,12 @@ export class RxJsStreams{
     }).take(4);
 
     first.merge(second).subscribe(res => this.mergeStream.push(res));
+    if (typeof pendo !== 'undefined') {
+      pendo.track("rxjs_stream_operation_executed", {
+        operationType: "merge",
+        resultCount: 8
+      });
+    }
   }
 
   forkJoinStreams(){
@@ -59,6 +79,12 @@ export class RxJsStreams{
 
     Observable.forkJoin(first,second)
               .subscribe((res:Array<any>) => this.forkJoinStream = res);
+    if (typeof pendo !== 'undefined') {
+      pendo.track("rxjs_stream_operation_executed", {
+        operationType: "forkJoin",
+        resultCount: 2
+      });
+    }
   }
 
 

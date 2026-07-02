@@ -1,6 +1,8 @@
 import {Component, OnInit} from '@angular/core';
 import {Observable} from 'rxjs/Observable';
 
+declare var pendo: any;
+
 import {Store} from './store';
 import {LogAction} from './log-action';
 import {LogEntry} from './log-entry';
@@ -41,6 +43,12 @@ export class LogDemo implements OnInit{
     generateLogEntry(){
         let entry = new LogEntry(this.msg, this.severity);
         this.store.dispatchAction(new LogAction('ADD_ENTRY',entry));
+        if (typeof pendo !== 'undefined') {
+            pendo.track("log_entry_created", {
+                message: this.msg,
+                severity: this.severity
+            });
+        }
         this.msg = '';
         this.severity = undefined;
     }

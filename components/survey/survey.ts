@@ -1,6 +1,8 @@
 import {Component,Input, OnInit} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 
+declare var pendo: any;
+
 import {QuestionModel} from './question-model';
 import {TextboxQuestion} from './textbox-question';
 
@@ -21,5 +23,12 @@ export class Survey implements OnInit{
 
     onSubmit() {
         this.payLoad = JSON.stringify(this.form.value);
+        if (typeof pendo !== 'undefined') {
+            pendo.track("survey_submitted", {
+                questionCount: Object.keys(this.form.controls).length,
+                country: this.form.value.country || "",
+                formValid: this.form.valid
+            });
+        }
     }
 }
