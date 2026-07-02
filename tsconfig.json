@@ -13,7 +13,8 @@
   },
   "files": [
     "app.module.ts",
-    "main.ts"
+    "main.ts",
+    "global.d.ts"
   ],
 
   "angularCompilerOptions": {
